@@ -1,0 +1,24 @@
+/* NEGATIVE CONTROL: responder activates immediately after M2. */
+theory MUT2_NO_PENDING_FINAL_BARRIER
+begin
+builtins: hashing, signing
+restriction Equality: "All x y #i. Eq(x,y) @ #i ==> x = y"
+
+rule Setup:
+  [ Fr(~skA), Fr(~skB), Fr(~base) ]
+  --> [ !SkA(~skA), !PkA(pk(~skA)), !SkB(~skB), !PkB(pk(~skB)), StateA(h(~base)), StateB(h(~base)), Out(pk(~skA)), Out(pk(~skB)) ]
+
+rule M1:
+  [ StateA(base), !SkA(skA), Fr(~n) ]
+  --[ M1Sent(<'M1',base,~n>) ]-> [ Out(<'M1',base,~n,sign(<'M1',base,~n>,skA)>) ]
+
+rule Weak_M2_And_Activate:
+  let m1=<'M1',base,n>
+      cand=h(<'CAND',m1,~nb>)
+  in
+  [ StateB(base), !PkA(pkA), !SkB(skB), In(<'M1',base,n,sigA>), Fr(~nb) ]
+  --[ Eq(verify(sigA,m1,pkA),true), M2Sent(cand), ActiveB(cand) ]-> [ Out(<'M2',cand,sign(<'M2',cand>,skB)>) ]
+
+lemma pending_anchor_safety:
+  "All cand #i. ActiveB(cand) @ #i ==> (Ex #f. FinalSentA(cand) @ #f & #f < #i)"
+end

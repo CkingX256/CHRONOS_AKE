@@ -1,0 +1,37 @@
+/* NEGATIVE CONTROL: a Byzantine signed record carries different A/B shares. */
+theory MUT3_NO_SHARE_COMMITMENT
+begin
+builtins: hashing, signing, asymmetric-encryption
+functions: qkdf/2
+restriction Equality: "All x y #i. Eq(x,y) @ #i ==> x = y"
+
+rule Setup:
+  [ Fr(~skA), Fr(~skB), Fr(~skR) ]
+  --> [ !DevA(~skA), !DevB(~skB), !PkR(pk(~skR)), Out(pk(~skA)), Out(pk(~skB)), Out(pk(~skR)), Out(~skR) ]
+
+rule Byzantine_Split_Record:
+  let rec=<'REC','PAIR','V1',aenc(~rhoA,pkA),aenc(~rhoB,pkB)>
+      manifest=h(<'QER-FINAL',h(rec)>)
+  in
+  [ In(pkA), In(pkB), In(skR), Fr(~rhoA), Fr(~rhoB) ]
+  --[ SplitRecord(rec,manifest) ]-> [ Out(<rec,sign(rec,skR),manifest,sign(manifest,skR)>) ]
+
+rule InstallA:
+  let rec=<'REC','PAIR','V1',cA,cB>
+      manifest=h(<'QER-FINAL',h(rec)>)
+      root=qkdf(<'PAIR','V1',manifest,adec(cA,skA)>,'ROOT')
+  in
+  [ !DevA(skA), !PkR(pkR), In(<rec,sig,manifest,fs>) ]
+  --[ Eq(verify(sig,rec,pkR),true), Eq(verify(fs,manifest,pkR),true), QERInstallA(manifest,root) ]-> [ ]
+
+rule InstallB:
+  let rec=<'REC','PAIR','V1',cA,cB>
+      manifest=h(<'QER-FINAL',h(rec)>)
+      root=qkdf(<'PAIR','V1',manifest,adec(cB,skB)>,'ROOT')
+  in
+  [ !DevB(skB), !PkR(pkR), In(<rec,sig,manifest,fs>) ]
+  --[ Eq(verify(sig,rec,pkR),true), Eq(verify(fs,manifest,pkR),true), QERInstallB(manifest,root) ]-> [ ]
+
+lemma qer_same_manifest_same_root:
+  "All m kA kB #i #j. QERInstallA(m,kA) @ #i & QERInstallB(m,kB) @ #j ==> kA = kB"
+end

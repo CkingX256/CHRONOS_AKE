@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "max_udp_object_bytes": 1200,
+  "encoding": "RFC 8949 deterministic CBOR",
+  "domain_tags": {
+    "hash": "CHRONOS-HASH",
+    "anchor": "CHRONOS-ANCHOR",
+    "fast_context": "CHRONOS-FAST-CONTEXT",
+    "fast_key": "CHRONOS-FAST-KEY",
+    "fast_data": "CHRONOS-FAST-DATA",
+    "qer_intent": "CHRONOS-QER-INTENT",
+    "qer_share_commit": "QER-SHARE-COMMIT",
+    "qer_record": "CHRONOS-QER-RECORD",
+    "qer_record_digest": "CHRONOS-QER-RECORD-DIGEST",
+    "qer_final": "QER-FINAL",
+    "qer_final_vote": "CHRONOS-QER-FINAL-VOTE",
+    "qer_install": "CHRONOS-QER-INSTALL",
+    "qer_root": "CHRONOS-QER-PAIR-ROOT",
+    "qer_root_salt": "CHRONOS-QER-ROOT-SALT",
+    "qer_ordered_shares": "CHRONOS-QER-ORDERED-SHARES",
+    "qer_wrap": "CHRONOS-QER-WRAP",
+    "qer_wrap_aad": "CHRONOS-QER-WRAP-AAD",
+    "sync_m1": "CHRONOS-SYNC-M1",
+    "sync_m2": "CHRONOS-SYNC-M2",
+    "sync_final": "CHRONOS-SYNC-FINAL",
+    "lease": "CHRONOS-LEASE",
+    "udp": "CHRONOS-UDP"
+  },
+  "objects": {
+    "FastContext": ["pair_id", "root_version", "anchor_hash", "epoch", "direction", "action", "sequence"],
+    "RecoveryIntent": ["pair_id", "root_version", "certified_anchor_hash", "activation", "expiry", "authorization_digest", "nonce", "ordered_authority_ids"],
+    "ShareRecord": ["authority_id", "recovery_intent", "share_commitment", "ciphertext_a", "ciphertext_b"],
+    "SyncM1": ["pair_id", "base_anchor", "root_version", "sync_epoch", "nonce_a", "delta_a"],
+    "SyncM2": ["m1_hash", "candidate_anchor", "nonce_b"],
+    "FinalA": ["pair_id", "m1_hash", "m2_hash", "candidate_anchor_hash"],
+    "Lease": ["subject", "pair_id", "action", "anchor_hash", "policy_epoch", "not_before", "not_after", "lease_sequence"]
+  },
+  "fixed_byte_lengths": {
+    "pair_id": 32,
+    "anchor_hash": 32,
+    "hash": 32,
+    "share": 32,
+    "share_commitment": 32,
+    "x25519_public_key": 32,
+    "ed25519_public_key": 32,
+    "ed25519_signature": 64,
+    "chacha20poly1305_nonce": 12,
+    "qer_nonce": 32,
+    "sync_nonce": 32
+  },
+  "signed_envelopes": {
+    "SignedShare": ["CHRONOS-QER-SIGNED-RECORD", 1, "ShareRecord", "signature"],
+    "SignedM1": ["CHRONOS-SYNC-SIGNED-M1", 1, "SyncM1", "signature"],
+    "SignedM2": ["CHRONOS-SYNC-SIGNED-M2", 1, "SyncM2", "signature"],
+    "SignedFinalA": ["CHRONOS-SYNC-SIGNED-FINAL", 1, "FinalA", "signature"]
+  },
+  "transport_envelope": ["CHRONOS-UDP", 1, "kind", "object_id", "body"],
+  "state_machine": {
+    "sync": ["ACTIVE_OLD", "PENDING_CANDIDATE", "ACTIVE_NEW"],
+    "transition_priority": ["QER", "SYNC", "FAST"],
+    "release_order": ["VERIFY_CONTEXT_AEAD", "BEGIN_IMMEDIATE", "INSERT_REPLAY_AND_RELEASE_INTENT", "COMMIT", "PLAINTEXT_RELEASE"]
+  }
+}

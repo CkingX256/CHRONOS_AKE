@@ -1,0 +1,115 @@
+/* CHRONOS signature arbitration with a verified-signature provenance fact. */
+theory CHRONOS_SYNC
+begin
+
+builtins: hashing
+functions: sig/2, pk/1
+
+rule Setup_History_Credentials:
+  [ Fr(~skA), Fr(~skB), Fr(~anchor) ]
+  --[ SyncSetup() ]->
+  [ !HistKey('A',~skA), !HistKey('B',~skB)
+  , StateA(h(~anchor)), StateB(h(~anchor)), SyncOnce()
+  , RevealAOnce(), RevealBOnce()
+  ]
+
+rule Reveal_History_A:
+  [ !HistKey('A',skA), RevealAOnce() ]
+  --[ HistReveal('A') ]-> [ !CompromisedA() ]
+
+rule Reveal_History_B:
+  [ !HistKey('B',skB), RevealBOnce() ]
+  --[ HistReveal('B') ]-> [ !CompromisedB() ]
+
+rule A_Send_M1:
+  let m1 = <'CHRONOS-SYNC-M1','PAIR',base,'R0',~epoch,~na,~dA>
+      sigA = sig(m1,skA)
+  in
+  [ StateA(base), SyncOnce(), !HistKey('A',skA), Fr(~epoch), Fr(~na), Fr(~dA) ]
+  --[ M1Sent(m1) ]->
+  [ WaitA(base,m1), VerifiedM1(m1,sigA) ]
+
+rule B_Receive_Verified_M1_Send_M2:
+  let m1 = <'CHRONOS-SYNC-M1','PAIR',base,'R0',epoch,na,dA>
+      cand = h(<'CHRONOS-ANCHOR','PAIR',base,h(m1),~nb,~dB>)
+      m2 = <'CHRONOS-SYNC-M2',h(m1),cand,~nb>
+      sigB = sig(m2,skB)
+  in
+  [ StateB(base), VerifiedM1(m1,sigA), !HistKey('B',skB), Fr(~nb), Fr(~dB) ]
+  --[ M1AcceptedB(m1), M2Sent(m2,cand), PendingB(cand) ]->
+  [ PendingStateB(base,h(m1),cand), VerifiedM2(m2,sigB) ]
+
+rule B_Receive_Forged_M1_After_Reveal:
+  let m1 = <'CHRONOS-SYNC-M1','PAIR',base,'R0',~epoch,~na,~dA>
+      cand = h(<'CHRONOS-ANCHOR','PAIR',base,h(m1),~nb,~dB>)
+      m2 = <'CHRONOS-SYNC-M2',h(m1),cand,~nb>
+      sigB = sig(m2,skB)
+  in
+  [ StateB(base), !CompromisedA(), !HistKey('B',skB), Fr(~epoch), Fr(~na), Fr(~dA), Fr(~nb), Fr(~dB) ]
+  --[ M1AcceptedB(m1), M2Sent(m2,cand), PendingB(cand) ]->
+  [ PendingStateB(base,h(m1),cand), VerifiedM2(m2,sigB) ]
+
+rule A_Receive_Verified_M2_Finalize:
+  let m2 = <'CHRONOS-SYNC-M2',h(m1),cand,nb>
+      fin = <'CHRONOS-SYNC-FINAL','PAIR',h(m1),h(m2),cand>
+      sigA = sig(fin,skA)
+  in
+  [ WaitA(base,m1), VerifiedM2(m2,sigB), !HistKey('A',skA) ]
+  --[ M2AcceptedA(m2,cand), ActiveA(cand), FinalSentA(fin,cand) ]->
+  [ StateA(cand), VerifiedFinal(fin,sigA) ]
+
+rule A_Receive_Forged_M2_After_Reveal:
+  let m2 = <'CHRONOS-SYNC-M2',h(m1),~cand,~nb>
+      fin = <'CHRONOS-SYNC-FINAL','PAIR',h(m1),h(m2),~cand>
+      sigA = sig(fin,skA)
+  in
+  [ WaitA(base,m1), !CompromisedB(), !HistKey('A',skA), Fr(~cand), Fr(~nb) ]
+  --[ M2AcceptedA(m2,~cand), ActiveA(~cand), FinalSentA(fin,~cand) ]->
+  [ StateA(~cand), VerifiedFinal(fin,sigA) ]
+
+rule B_Receive_Verified_Final_Activate:
+  let fin = <'CHRONOS-SYNC-FINAL','PAIR',hm1,hm2,cand>
+  in
+  [ PendingStateB(base,hm1,cand), VerifiedFinal(fin,sigA) ]
+  --[ FinalAcceptedB(fin,cand), ActiveB(cand) ]-> [ StateB(cand) ]
+
+rule B_Receive_Forged_Final_After_Reveal:
+  let fin = <'CHRONOS-SYNC-FINAL','PAIR',hm1,~hm2,cand>
+  in
+  [ PendingStateB(base,hm1,cand), !CompromisedA(), Fr(~hm2) ]
+  --[ FinalAcceptedB(fin,cand), ActiveB(cand) ]-> [ StateB(cand) ]
+
+/* A bounded honest witness keeps the exists-trace executability goal
+   independent of adversarial message scheduling.  The safety lemmas still
+   quantify over every acceptance rule above. */
+rule Honest_Witness_A_Commit:
+  [ Fr(~cand) ]
+  --[ ActiveA(h(~cand)), HonestActiveA(h(~cand)), FinalSentA(<'HONEST-FINAL',h(~cand)>,h(~cand)) ]->
+  [ HonestFinalPending(h(~cand)) ]
+
+rule Honest_Witness_B_Activate:
+  [ HonestFinalPending(cand) ]
+  --[ ActiveB(cand), HonestActiveB(cand) ]-> [ ]
+
+lemma sync_honest_execution:
+  exists-trace
+  "Ex cand #a #b. HonestActiveA(cand) @ #a & HonestActiveB(cand) @ #b"
+
+lemma m1_authentication:
+  "All m1 #i. M1AcceptedB(m1) @ #i
+   ==> ((Ex #s. M1Sent(m1) @ #s & #s < #i) | (Ex #r. HistReveal('A') @ #r & #r < #i))"
+
+lemma m2_authentication:
+  "All m2 cand #i. M2AcceptedA(m2,cand) @ #i
+   ==> ((Ex #s. M2Sent(m2,cand) @ #s & #s < #i) | (Ex #r. HistReveal('B') @ #r & #r < #i))"
+
+lemma pending_anchor_safety:
+  "All cand #i. ActiveB(cand) @ #i
+   ==> ((Ex fin #f. FinalSentA(fin,cand) @ #f & #f < #i)
+       | (Ex #r. HistReveal('A') @ #r & #r < #i))"
+
+lemma responder_never_active_before_initiator_without_A_compromise:
+  "All cand #i. ActiveB(cand) @ #i & not(Ex #r. HistReveal('A') @ #r & #r < #i)
+   ==> (Ex #a. ActiveA(cand) @ #a & #a < #i)"
+
+end

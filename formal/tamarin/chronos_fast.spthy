@@ -1,0 +1,67 @@
+/* CHRONOS-AKE Fast Mode. Two certified anchors make transplantability non-vacuous. */
+theory CHRONOS_FAST
+begin
+
+builtins: hashing, symmetric-encryption
+functions: kdf/2
+
+rule Setup_Pair:
+  [ Fr(~root), Fr(~a0), Fr(~a1) ]
+  --[ PairSetup(~root,h(~a0),h(~a1)) ]->
+  [ !PairRoot('PAIR','R0',~root)
+  , !CertifiedAnchor('PAIR','R0',h(~a0))
+  , !CertifiedAnchor('PAIR','R0',h(~a1))
+  , !ModeGuardOK('PAIR','R0')
+  , Out(h(~a0)), Out(h(~a1))
+  ]
+
+rule Reveal_Root:
+  [ !PairRoot('PAIR','R0',root) ]
+  --[ RootReveal(root) ]->
+  [ Out(root) ]
+
+rule Fast_Send:
+  let ctx = <'CHRONOS-FAST-CONTEXT','PAIR','R0',anchor,~epoch,'A2B','APP',~seq>
+      key = kdf(root,ctx)
+      body = <'CHRONOS-FAST-DATA',ctx,~payload>
+  in
+  [ !PairRoot('PAIR','R0',root)
+  , !CertifiedAnchor('PAIR','R0',anchor)
+  , !ModeGuardOK('PAIR','R0')
+  , Fr(~epoch), Fr(~seq), Fr(~payload)
+  ]
+  --[ FastSend(ctx,~payload,key,root), FastKeyUse(ctx,key,root) ]->
+  [ Out(<ctx,senc(body,key)>) ]
+
+rule Fast_Receive:
+  let ctx = <'CHRONOS-FAST-CONTEXT','PAIR','R0',anchor,epoch,'A2B','APP',seq>
+      key = kdf(root,ctx)
+      body = <'CHRONOS-FAST-DATA',ctx,payload>
+  in
+  [ !PairRoot('PAIR','R0',root)
+  , !CertifiedAnchor('PAIR','R0',anchor)
+  , !ModeGuardOK('PAIR','R0')
+  , In(<ctx,senc(body,key)>)
+  ]
+  --[ FastAccept(ctx,payload,key,root) ]->
+  [ ]
+
+lemma fast_honest_execution:
+  exists-trace
+  "Ex ctx m k root #s #r. FastSend(ctx,m,k,root) @ #s & FastAccept(ctx,m,k,root) @ #r & #s < #r"
+
+lemma fast_key_secrecy:
+  "All ctx k root #i #j. FastKeyUse(ctx,k,root) @ #i & K(k) @ #j
+   ==> (Ex #r. RootReveal(root) @ #r & #r < #j)"
+
+lemma fast_authentication_and_context_binding:
+  "All ctx m k root #i. FastAccept(ctx,m,k,root) @ #i
+   ==> ((Ex #s. FastSend(ctx,m,k,root) @ #s & #s < #i)
+       | (Ex #r. RootReveal(root) @ #r & #r < #i))"
+
+lemma fast_no_cross_context_accept:
+  "All ctx m k root #i. FastAccept(ctx,m,k,root) @ #i
+   & not(Ex #r. RootReveal(root) @ #r & #r < #i)
+   ==> (Ex #s. FastSend(ctx,m,k,root) @ #s & #s < #i)"
+
+end

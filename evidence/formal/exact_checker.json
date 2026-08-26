@@ -1,0 +1,597 @@
+{
+  "classification": "EXACT CHECKED",
+  "tamarin_proof_claim": false,
+  "checks_total": 117,
+  "checks_passed": 117,
+  "checks_failed": 0,
+  "all_passed": true,
+  "git_commit": null,
+  "source_tree_sha256": "e560d7eebbdfe3f5e1ba5bfe96f1ee51909e674f1461b0d22a81ff810f1c373f",
+  "checks": [
+    {
+      "name": "model:chronos_fast.spthy:lemma_set",
+      "passed": true,
+      "detail": "['fast_authentication_and_context_binding', 'fast_honest_execution', 'fast_key_secrecy', 'fast_no_cross_context_accept']"
+    },
+    {
+      "name": "model:chronos_fast.spthy:unique_rules",
+      "passed": true,
+      "detail": "4 rules"
+    },
+    {
+      "name": "model:chronos_fast.spthy:single_end",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "model:chronos_fast.spthy:no_placeholders",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "model:chronos_sync.spthy:lemma_set",
+      "passed": true,
+      "detail": "['m1_authentication', 'm2_authentication', 'pending_anchor_safety', 'responder_never_active_before_initiator_without_A_compromise', 'sync_honest_execution']"
+    },
+    {
+      "name": "model:chronos_sync.spthy:unique_rules",
+      "passed": true,
+      "detail": "12 rules"
+    },
+    {
+      "name": "model:chronos_sync.spthy:single_end",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "model:chronos_sync.spthy:no_placeholders",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "model:chronos_qer_f1.spthy:lemma_set",
+      "passed": true,
+      "detail": "['qer_honest_execution', 'qer_non_equivocation', 'qer_root_secrecy', 'qer_same_manifest_same_root']"
+    },
+    {
+      "name": "model:chronos_qer_f1.spthy:unique_rules",
+      "passed": true,
+      "detail": "18 rules"
+    },
+    {
+      "name": "model:chronos_qer_f1.spthy:single_end",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "model:chronos_qer_f1.spthy:no_placeholders",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fast:context:'PAIR'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fast:context:'R0'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fast:context:anchor",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fast:context:epoch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fast:context:'A2B'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fast:context:'APP'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fast:context:seq",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fast:multiple_certified_anchors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fast:future_reveal_boundary",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sync:binding:h(m1)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sync:binding:h(m2)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sync:binding:PendingStateB",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sync:binding:FinalAcceptedB",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sync:binding:ActiveA(cand)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sync:binding:ActiveB(cand)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sync:pending_finite_invariant",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "qer:constructor:'CHRONOS-QER-INTENT'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:constructor:'QER-SHARE-COMMIT'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:constructor:'CHRONOS-QER-RECORD'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:constructor:'QER-FINAL'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:constructor:FinalSignOnce",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:constructor:AuthReveal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:constructor:ResidentShareReveal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:constructor:ShareErased",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:constructor:DevReveal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:canonical_order:<'CHRONOS-QER-INTENT','1',pair",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:canonical_order:<'CHRONOS-QER-RECORD','1','R1'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:canonical_order:<'QER-SHARE-COMMIT','1',~rho1>",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:canonical_order:<'QER-FINAL','1',intent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:canonical_order:<'CHRONOS-QER-ORDERED-SHARES','1',rho1,rho2,rho3>",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:canonical_order:<'CHRONOS-QER-ROOT-SALT','1',pair,'V1',anchor,manifest>",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:canonical_order:<'CHRONOS-QER-PAIR-ROOT','1',pair,'V1',anchor,manifest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:canonical_order:root = qkdf(ikm,salt,info)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:key_bound:R2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:key_bound:R3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:key_bound:R4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "quorum:algebra:f=1",
+      "passed": true,
+      "detail": "n=4,q=3"
+    },
+    {
+      "name": "quorum:algebra:f=2",
+      "passed": true,
+      "detail": "n=7,q=5"
+    },
+    {
+      "name": "quorum:algebra:f=3",
+      "passed": true,
+      "detail": "n=10,q=7"
+    },
+    {
+      "name": "quorum:algebra:f=4",
+      "passed": true,
+      "detail": "n=13,q=9"
+    },
+    {
+      "name": "quorum:algebra:f=5",
+      "passed": true,
+      "detail": "n=16,q=11"
+    },
+    {
+      "name": "quorum:algebra:f=6",
+      "passed": true,
+      "detail": "n=19,q=13"
+    },
+    {
+      "name": "quorum:algebra:f=7",
+      "passed": true,
+      "detail": "n=22,q=15"
+    },
+    {
+      "name": "quorum:algebra:f=8",
+      "passed": true,
+      "detail": "n=25,q=17"
+    },
+    {
+      "name": "quorum:algebra:f=9",
+      "passed": true,
+      "detail": "n=28,q=19"
+    },
+    {
+      "name": "quorum:algebra:f=10",
+      "passed": true,
+      "detail": "n=31,q=21"
+    },
+    {
+      "name": "quorum:algebra:f=11",
+      "passed": true,
+      "detail": "n=34,q=23"
+    },
+    {
+      "name": "quorum:algebra:f=12",
+      "passed": true,
+      "detail": "n=37,q=25"
+    },
+    {
+      "name": "quorum:algebra:f=13",
+      "passed": true,
+      "detail": "n=40,q=27"
+    },
+    {
+      "name": "quorum:algebra:f=14",
+      "passed": true,
+      "detail": "n=43,q=29"
+    },
+    {
+      "name": "quorum:algebra:f=15",
+      "passed": true,
+      "detail": "n=46,q=31"
+    },
+    {
+      "name": "quorum:algebra:f=16",
+      "passed": true,
+      "detail": "n=49,q=33"
+    },
+    {
+      "name": "quorum:algebra:f=17",
+      "passed": true,
+      "detail": "n=52,q=35"
+    },
+    {
+      "name": "quorum:algebra:f=18",
+      "passed": true,
+      "detail": "n=55,q=37"
+    },
+    {
+      "name": "quorum:algebra:f=19",
+      "passed": true,
+      "detail": "n=58,q=39"
+    },
+    {
+      "name": "quorum:algebra:f=20",
+      "passed": true,
+      "detail": "n=61,q=41"
+    },
+    {
+      "name": "quorum:algebra:f=21",
+      "passed": true,
+      "detail": "n=64,q=43"
+    },
+    {
+      "name": "quorum:algebra:f=22",
+      "passed": true,
+      "detail": "n=67,q=45"
+    },
+    {
+      "name": "quorum:algebra:f=23",
+      "passed": true,
+      "detail": "n=70,q=47"
+    },
+    {
+      "name": "quorum:algebra:f=24",
+      "passed": true,
+      "detail": "n=73,q=49"
+    },
+    {
+      "name": "quorum:algebra:f=25",
+      "passed": true,
+      "detail": "n=76,q=51"
+    },
+    {
+      "name": "quorum:algebra:f=26",
+      "passed": true,
+      "detail": "n=79,q=53"
+    },
+    {
+      "name": "quorum:algebra:f=27",
+      "passed": true,
+      "detail": "n=82,q=55"
+    },
+    {
+      "name": "quorum:algebra:f=28",
+      "passed": true,
+      "detail": "n=85,q=57"
+    },
+    {
+      "name": "quorum:algebra:f=29",
+      "passed": true,
+      "detail": "n=88,q=59"
+    },
+    {
+      "name": "quorum:algebra:f=30",
+      "passed": true,
+      "detail": "n=91,q=61"
+    },
+    {
+      "name": "quorum:algebra:f=31",
+      "passed": true,
+      "detail": "n=94,q=63"
+    },
+    {
+      "name": "quorum:algebra:f=32",
+      "passed": true,
+      "detail": "n=97,q=65"
+    },
+    {
+      "name": "quorum:algebra:f=33",
+      "passed": true,
+      "detail": "n=100,q=67"
+    },
+    {
+      "name": "quorum:algebra:f=34",
+      "passed": true,
+      "detail": "n=103,q=69"
+    },
+    {
+      "name": "quorum:algebra:f=35",
+      "passed": true,
+      "detail": "n=106,q=71"
+    },
+    {
+      "name": "quorum:algebra:f=36",
+      "passed": true,
+      "detail": "n=109,q=73"
+    },
+    {
+      "name": "quorum:algebra:f=37",
+      "passed": true,
+      "detail": "n=112,q=75"
+    },
+    {
+      "name": "quorum:algebra:f=38",
+      "passed": true,
+      "detail": "n=115,q=77"
+    },
+    {
+      "name": "quorum:algebra:f=39",
+      "passed": true,
+      "detail": "n=118,q=79"
+    },
+    {
+      "name": "quorum:algebra:f=40",
+      "passed": true,
+      "detail": "n=121,q=81"
+    },
+    {
+      "name": "quorum:algebra:f=41",
+      "passed": true,
+      "detail": "n=124,q=83"
+    },
+    {
+      "name": "quorum:algebra:f=42",
+      "passed": true,
+      "detail": "n=127,q=85"
+    },
+    {
+      "name": "quorum:algebra:f=43",
+      "passed": true,
+      "detail": "n=130,q=87"
+    },
+    {
+      "name": "quorum:algebra:f=44",
+      "passed": true,
+      "detail": "n=133,q=89"
+    },
+    {
+      "name": "quorum:algebra:f=45",
+      "passed": true,
+      "detail": "n=136,q=91"
+    },
+    {
+      "name": "quorum:algebra:f=46",
+      "passed": true,
+      "detail": "n=139,q=93"
+    },
+    {
+      "name": "quorum:algebra:f=47",
+      "passed": true,
+      "detail": "n=142,q=95"
+    },
+    {
+      "name": "quorum:algebra:f=48",
+      "passed": true,
+      "detail": "n=145,q=97"
+    },
+    {
+      "name": "quorum:algebra:f=49",
+      "passed": true,
+      "detail": "n=148,q=99"
+    },
+    {
+      "name": "quorum:algebra:f=50",
+      "passed": true,
+      "detail": "n=151,q=101"
+    },
+    {
+      "name": "quorum:exhaustive:f=1",
+      "passed": true,
+      "detail": "quorums=4,min=2"
+    },
+    {
+      "name": "quorum:exhaustive:f=2",
+      "passed": true,
+      "detail": "quorums=21,min=3"
+    },
+    {
+      "name": "quorum:exhaustive:f=3",
+      "passed": true,
+      "detail": "quorums=120,min=4"
+    },
+    {
+      "name": "quorum:exhaustive:f=4",
+      "passed": true,
+      "detail": "quorums=715,min=5"
+    },
+    {
+      "name": "quorum:f1_pair:(0, 1, 2):(0, 1, 3)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "quorum:f1_pair:(0, 1, 2):(0, 2, 3)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "quorum:f1_pair:(0, 1, 2):(1, 2, 3)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "quorum:f1_pair:(0, 1, 3):(0, 2, 3)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "quorum:f1_pair:(0, 1, 3):(1, 2, 3)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "quorum:f1_pair:(0, 2, 3):(1, 2, 3)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "schema:max_udp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "schema:canonical_cbor",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "schema:domain_labels",
+      "passed": true,
+      "detail": "['CHRONOS-ANCHOR', 'CHRONOS-FAST-CONTEXT', 'CHRONOS-FAST-DATA', 'CHRONOS-FAST-KEY', 'CHRONOS-HASH', 'CHRONOS-LEASE', 'CHRONOS-QER-FINAL-VOTE', 'CHRONOS-QER-INSTALL', 'CHRONOS-QER-INTENT', 'CHRONOS-QER-ORDERED-SHARES', 'CHRONOS-QER-PAIR-ROOT', 'CHRONOS-QER-RECORD', 'CHRONOS-QER-RECORD-DIGEST', 'CHRONOS-QER-ROOT-SALT', 'CHRONOS-QER-WRAP', 'CHRONOS-QER-WRAP-AAD', 'CHRONOS-SYNC-FINAL', 'CHRONOS-SYNC-M1', 'CHRONOS-SYNC-M2', 'CHRONOS-UDP', 'QER-FINAL', 'QER-SHARE-COMMIT']"
+    },
+    {
+      "name": "schema:fixed_hash_length",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "schema:fixed_signature_length",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "schema:udp_envelope",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "schema:intent_order",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "qer:generator_exit_zero",
+      "passed": true,
+      "detail": "generated <PROJECT_ROOT>/formal/tamarin/chronos_qer_f1.spthy (5894 bytes)\n"
+    },
+    {
+      "name": "qer:generator_deterministic",
+      "passed": true,
+      "detail": "70d1d24669905ba5eeee6ec5203e4b1dc0c757925b3c57fc5f12691cbfdc43f5->70d1d24669905ba5eeee6ec5203e4b1dc0c757925b3c57fc5f12691cbfdc43f5"
+    }
+  ]
+}

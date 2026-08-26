@@ -1,0 +1,28 @@
+/* NEGATIVE CONTROL: honest final signers retain reusable signing rules. */
+theory MUT4_NO_FINAL_MANIFEST_SIGNONCE
+begin
+builtins: hashing, signing
+restriction Equality: "All x y #i. Eq(x,y) @ #i ==> x = y"
+
+rule Setup:
+  [ Fr(~sk1), Fr(~sk2), Fr(~sk3), Fr(~sk4) ]
+  --> [ !Sk('R2',~sk2), !Sk('R3',~sk3), !Sk('R4',~sk4), !Pk('R1',pk(~sk1)), !Pk('R2',pk(~sk2)), !Pk('R3',pk(~sk3)), !Pk('R4',pk(~sk4)), Out(~sk1), Out(pk(~sk1)), Out(pk(~sk2)), Out(pk(~sk3)), Out(pk(~sk4)) ]
+
+rule R2_Sign_Any_Final:
+  [ !Sk('R2',sk2), In(m) ] --[ FinalVote('R2',m) ]-> [ Out(<m,sign(m,sk2)>) ]
+rule R3_Sign_Any_Final:
+  [ !Sk('R3',sk3), In(m) ] --[ FinalVote('R3',m) ]-> [ Out(<m,sign(m,sk3)>) ]
+rule R4_Sign_Any_Final:
+  [ !Sk('R4',sk4), In(m) ] --[ FinalVote('R4',m) ]-> [ Out(<m,sign(m,sk4)>) ]
+
+rule Accept_Q123:
+  [ !Pk('R1',pk1), !Pk('R2',pk2), !Pk('R3',pk3), In(<m,s1>), In(<m,s2>), In(<m,s3>) ]
+  --[ Eq(verify(s1,m,pk1),true), Eq(verify(s2,m,pk2),true), Eq(verify(s3,m,pk3),true), QERAccepted(m) ]-> [ ]
+
+rule Accept_Q124:
+  [ !Pk('R1',pk1), !Pk('R2',pk2), !Pk('R4',pk4), In(<m,s1>), In(<m,s2>), In(<m,s4>) ]
+  --[ Eq(verify(s1,m,pk1),true), Eq(verify(s2,m,pk2),true), Eq(verify(s4,m,pk4),true), QERAccepted(m) ]-> [ ]
+
+lemma qer_non_equivocation:
+  "All m1 m2 #i #j. QERAccepted(m1) @ #i & QERAccepted(m2) @ #j ==> m1 = m2"
+end

@@ -1,0 +1,30 @@
+/* NEGATIVE CONTROL: anchor removed from Fast KDF and protected body. */
+theory MUT1_NO_ANCHOR_BINDING
+begin
+builtins: hashing, symmetric-encryption
+functions: kdf/2
+
+rule Setup:
+  [ Fr(~root), Fr(~a0), Fr(~a1) ]
+  --> [ !Root(~root), !Anchor(h(~a0)), !Anchor(h(~a1)), Out(h(~a0)), Out(h(~a1)) ]
+
+rule Send:
+  let weak = <'PAIR','R0',~epoch,'A2B','APP',~seq>
+      ctx = <'PAIR','R0',anchor,~epoch,'A2B','APP',~seq>
+      key = kdf(root,weak)
+  in
+  [ !Root(root), !Anchor(anchor), Fr(~epoch), Fr(~seq), Fr(~m) ]
+  --[ FastSend(ctx,~m,key,root) ]-> [ Out(<weak,senc(<~m,weak>,key)>) ]
+
+rule Receive_Transplanted:
+  let weak = <'PAIR','R0',epoch,'A2B','APP',seq>
+      ctx = <'PAIR','R0',anchor,epoch,'A2B','APP',seq>
+      key = kdf(root,weak)
+  in
+  [ !Root(root), !Anchor(anchor), In(<weak,senc(<m,weak>,key)>) ]
+  --[ FastAccept(ctx,m,key,root) ]-> [ ]
+
+lemma fast_no_cross_context_accept:
+  "All ctx m k root #i. FastAccept(ctx,m,k,root) @ #i
+   ==> (Ex #s. FastSend(ctx,m,k,root) @ #s & #s < #i)"
+end

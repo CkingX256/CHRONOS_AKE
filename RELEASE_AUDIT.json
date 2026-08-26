@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-08-26",
+  "overall_passed": true,
+  "repository_files_including_manifest": 155,
+  "repository_total_bytes_before_audit_and_manifest": 2409421,
+  "largest_file": {
+    "path": "paper/CHRONOS_AKE_TDSC.pdf",
+    "bytes": 354212
+  },
+  "github_limits": {
+    "all_files_under_25_MiB": true,
+    "all_files_under_100_MiB": true,
+    "git_lfs_required": false
+  },
+  "validation": {
+    "python_compileall": "PASS",
+    "pytest": {
+      "status": "PASS",
+      "passed": 31,
+      "failed": 0
+    },
+    "exact_checker": {
+      "status": "PASS",
+      "passed": 117,
+      "failed": 0
+    },
+    "deterministic_generators": {
+      "status": "PASS",
+      "test_vectors_sha256": "4571f088f17cc4d29bf1a04424e8d5669fa7ac7b1d53e61cd9de608643d08613",
+      "qer_theory_sha256": "70d1d24669905ba5eeee6ec5203e4b1dc0c757925b3c57fc5f12691cbfdc43f5"
+    },
+    "manuscript": {
+      "build": "PASS",
+      "rendered_pages": 7,
+      "render_failures": 0
+    },
+    "json_files_parsed": 45,
+    "markdown_files_checked": 14,
+    "yaml_and_cff_parse": "PASS",
+    "broken_relative_links": 0,
+    "local_absolute_paths": 0,
+    "prohibited_authorship_markers": 0,
+    "secret_like_matches": 0,
+    "generated_cache_directories": 0,
+    "empty_files": 0
+  }
+}
